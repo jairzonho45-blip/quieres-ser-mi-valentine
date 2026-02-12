@@ -1,0 +1,227 @@
+:root{
+  --bg1:#fff0f6;
+  --bg2:#ffe3ec;
+  --ink:#2b2b2b;
+  --accent:#ff3b7a;
+  --accent2:#ff8fb1;
+  --card:#ffffffcc;
+  --shadow: 0 20px 60px rgba(0,0,0,.15);
+  --radius: 22px;
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+  color:var(--ink);
+  background: radial-gradient(1200px 600px at 20% 10%, var(--bg2), transparent),
+              radial-gradient(1000px 500px at 80% 90%, #ffd6e7, transparent),
+              linear-gradient(140deg, var(--bg1), #ffffff);
+  overflow:hidden;
+}
+
+/* Top */
+.wrap{
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  position:relative;
+  z-index:2;
+}
+
+.topbar{
+  position:absolute;
+  top:14px;
+  left:0;
+  right:0;
+  display:flex;
+  justify-content:center;
+  pointer-events:none;
+}
+.brand{
+  margin:0;
+  font-size: clamp(18px, 2.7vw, 26px);
+  font-weight:800;
+  color:#ff2f74;
+  text-shadow: 0 6px 20px rgba(255,47,116,.25);
+}
+
+/* Screens */
+.screen{
+  width:min(720px, 92vw);
+  display:none;
+}
+.screen--active{ display:block; }
+
+.card{
+  background:var(--card);
+  backdrop-filter: blur(10px);
+  border:1px solid rgba(255,255,255,.6);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 26px 22px;
+  text-align:center;
+}
+
+.big{
+  margin:0 0 8px;
+  font-size: clamp(22px, 3.2vw, 34px);
+  font-weight:900;
+}
+.sub{
+  margin:0;
+  font-size: clamp(14px, 2.2vw, 18px);
+  opacity:.85;
+}
+.accent{ color:var(--accent); }
+
+.hint{
+  margin-top:14px;
+  font-size: 26px;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+@keyframes pulse{
+  0%,100%{ transform: scale(1); opacity:.85; }
+  50%{ transform: scale(1.15); opacity:1; }
+}
+
+.btns{
+  margin-top:18px;
+  display:flex;
+  gap:12px;
+  justify-content:center;
+  flex-wrap:wrap;
+  position:relative;
+  min-height: 56px;
+}
+
+.btn{
+  border:none;
+  border-radius: 14px;
+  padding: 14px 18px;
+  font-weight:800;
+  cursor:pointer;
+  font-size: 16px;
+  box-shadow: 0 10px 25px rgba(0,0,0,.12);
+  transition: transform .12s ease, filter .12s ease;
+  user-select:none;
+}
+.btn:active{ transform: translateY(1px) scale(.99); }
+.btn--yes{
+  background: linear-gradient(135deg, var(--accent), #ff5fa1);
+  color:white;
+}
+.btn--no{
+  background: linear-gradient(135deg, #ffffff, #ffe0ec);
+  color:#a1003a;
+  border:1px solid rgba(161,0,58,.15);
+}
+
+.tiny{
+  margin:14px 0 0;
+  font-size: 13px;
+  opacity:.7;
+}
+
+/* Carta final */
+.letter{
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px;
+  border: 2px solid rgba(255,59,122,.25);
+  position:relative;
+  overflow:hidden;
+}
+.letter::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(900px 320px at 50% -20%, rgba(255,59,122,.12), transparent),
+    radial-gradient(700px 260px at 10% 120%, rgba(255,143,177,.18), transparent);
+  pointer-events:none;
+}
+.letter__header{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  position:relative;
+  z-index:1;
+}
+.seal{
+  font-size: 28px;
+}
+.letter h2{
+  margin:0;
+  font-size: 20px;
+  color:#ff2f74;
+}
+.letter__body{
+  margin-top:12px;
+  font-size: 18px;
+  line-height: 1.55;
+  position:relative;
+  z-index:1;
+}
+.signature{
+  margin-top:14px;
+  font-weight:800;
+  color:#a1003a;
+}
+.letter__footer{
+  margin-top:16px;
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  font-size: 18px;
+  opacity:.9;
+  position:relative;
+  z-index:1;
+}
+
+/* Corazoncitos (fondo) */
+.hearts{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  overflow:hidden;
+  pointer-events:none;
+}
+.heart{
+  position:absolute;
+  width:14px;
+  height:14px;
+  transform: rotate(45deg);
+  background: rgba(255,59,122,.35);
+  animation: floatUp linear forwards;
+  border-radius: 4px;
+  filter: blur(.1px);
+}
+.heart::before,
+.heart::after{
+  content:"";
+  position:absolute;
+  width:14px;
+  height:14px;
+  background: inherit;
+  border-radius: 50%;
+}
+.heart::before{ left:-7px; top:0; }
+.heart::after{ left:0; top:-7px; }
+
+@keyframes floatUp{
+  from{ transform: translateY(30px) rotate(45deg); opacity:0; }
+  10%{ opacity:1; }
+  to{ transform: translateY(-120vh) rotate(45deg); opacity:0; }
+}
+
+/* Accesibilidad: si reduce motion */
+@media (prefers-reduced-motion: reduce){
+  .heart{ animation: none; display:none; }
+  .hint{ animation: none; }
+}

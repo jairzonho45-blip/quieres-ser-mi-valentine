@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>¿Quieres ser mi Valentine?</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+
+  <body>
+    <!-- Fondo de corazoncitos -->
+    <div class="hearts" aria-hidden="true"></div>
+
+    <main class="wrap">
+      <header class="topbar">
+        <h1 class="brand">¿Quieres ser mi Valentine?</h1>
+      </header>
+
+      <!-- Pantalla 1 -->
+      <section class="screen screen--active" id="screen-1" role="region" aria-label="Inicio">
+        <div class="card">
+          <p class="big">Hola <span class="accent">meme</span> hermosa ✨</p>
+          <p class="sub">Presiona la pantalla para continuar</p>
+          <div class="hint">💗</div>
+        </div>
+      </section>
+
+      <!-- Pantalla 2 -->
+      <section class="screen" id="screen-2" role="region" aria-label="Pregunta">
+        <div class="card">
+          <p class="big">¿Quieres ser mi <span class="accent">Valentine</span>? 💘</p>
+
+          <div class="btns">
+            <button class="btn btn--yes" id="btn-yes" type="button">Sí meme</button>
+            <button class="btn btn--no" id="btn-no" type="button">No memechi</button>
+          </div>
+
+          <p class="tiny">*Pista: yo ya sé la respuesta 😌</p>
+        </div>
+      </section>
+
+      <!-- Pantalla 3 (Carta) -->
+      <section class="screen" id="screen-3" role="region" aria-label="Final">
+        <div class="letter">
+          <div class="letter__header">
+            <span class="seal">💌</span>
+            <h2>Para ti, meme</h2>
+          </div>
+
+          <div class="letter__body">
+            <p>
+              Gracias por aceptar ser mi <strong>Valentine</strong>, meme.
+              <br />
+              Te amo con todo mi ser, <strong>pandita</strong> 🐼💗
+            </p>
+            <p class="signature">— Con amor, tu persona 💞</p>
+          </div>
+
+          <div class="letter__footer">
+            <span>❤️</span><span>❤️</span><span>❤️</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
